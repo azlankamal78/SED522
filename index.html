@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SED522 Individual Sport Outdoor</title>
+<meta name="claude:search" content="A student learning app for a university course on outdoor individual sports: lawn bowls, archery, petanque, golf and tennis. Students read illustrated lessons with class slides, practise scoring and umpire calls, keep score of real matches, take quizzes, flip flashcards, and record skills and reflections for the final test. The home screen shows five playing areas drawn from above. Also known as a sports coaching study app or PE revision app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--card:light-dark(#fff,#131d30);--soft:light-dark(#eef3fb,#1a2740);--ink:light-dark(#10192b,#e9eef8);--mute:light-dark(#53607a,#a3b0c8);--line:light-dark(#d3dceb,#2a3956);--blue:light-dark(#0d4fa8,#12356b);--link:light-dark(#0d4fa8,#8db8ff);--gold:#ffcf1a;--red:light-dark(#c81e2b,#ff8c8c);--ok:light-dark(#11703c,#62d596)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--link)}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:44px;padding:8px 14px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--link)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.pri{background:var(--blue);color:#fff;border-color:var(--blue)}.w{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mute{color:var(--mute)}.sm{font-size:14px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute)}td:first-child{font-weight:600}
+.view{display:none;padding-block:32px 64px}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff}
+header .w{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;padding-top:14px}
+header a.t{color:#fff;text-decoration:none;font-weight:800;font-stretch:112%;font-size:19px}
+header a.t span{font-weight:400;font-stretch:100%;font-size:15px;opacity:.85;margin-left:8px}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px;margin-inline:-8px}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 12px 10px;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--gold)}nav a:hover{background:rgb(255 255 255/.12)}
+</style>
+<header><div class="w"><a class="t" href="#home">SED522<span>Individual Sport: Outdoor</span></a>
+<nav id="nav" aria-label="Main"><a href="#home">Sports</a><a href="#practice">Practice</a><a href="#score">Match scorer</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><a href="#skills">Skills and test prep</a><a href="#course">Course</a></nav></div></header>
+
+<style>
+#v-home{padding-top:0}
+.lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--bg)}
+.lane{position:relative;display:block;height:clamp(330px,56vh,520px);overflow:hidden;color:#fff;text-decoration:none}
+.lane svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s}.lane:hover svg{transform:scale(1.05)}
+.lane b{position:absolute;left:0;bottom:0;right:0;background:var(--blue);padding:12px 14px;font-size:clamp(17px,1.9vw,23px);font-weight:800;font-stretch:112%;line-height:1.15}
+.lane b small{display:block;font:500 14px/1.35 Archivo,sans-serif;opacity:.9;margin-top:2px}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;padding-block:32px 28px;align-items:end}
+.intro h1{font-size:clamp(32px,4.6vw,52px)}.intro p{margin:0;font-size:17px}
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:36px}
+.next a{display:block;text-decoration:none;color:inherit;border-top:3px solid var(--ink);padding:14px 0 18px}.next a:hover h3{text-decoration:underline}
+.next p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr);padding-block:22px 18px}.lanes{grid-template-columns:repeat(6,minmax(0,1fr))}.lane{height:220px;grid-column:span 3}.lane:nth-child(n+3){grid-column:span 2;height:210px}.lane b{padding:9px 10px;font-size:16px}.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<section class="view" id="v-home" aria-label="Sports">
+ <div class="w intro"><h1>Five sports, one steady routine</h1><p>Pick a playing area to learn its rules, technique and coaching points, then practise the scoring before your next practical. <a href="#intro">Start with the warm-up and course overview</a>.</p></div>
+ <div class="lanes" id="lanes"></div>
+ <div class="w"><div class="next">
+  <a href="#practice"><h3>Practise scoring</h3><p>Read targets, heads and scorecards, and make umpire calls.</p></a>
+  <a href="#score"><h3>Score a real match</h3><p>Use your phone as the scoreboard at the court or green.</p></a>
+  <a href="#quiz"><h3>Check what you know</h3><p id="homeQuiz"></p></a>
+  <a href="#skills"><h3>Prepare for Week 14</h3><p>Rate your skills and write your reflections, sport by sport.</p></a></div></div>
+</section>
+
+<style>
+#v-sport{padding-top:0}
+.sband{background:var(--soft)}
+.sband .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 40px}
+.sband .tx{padding-block:32px}.sband .tx>p{font-size:18px;margin-top:12px}
+.sband .art{position:relative;min-height:250px;margin-right:calc(-1*(max(0px,50vw - 620px) + max(4vw,16px)))}.sband .art svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.facts b{display:block;font-size:clamp(21px,2.4vw,29px);font-weight:800;font-stretch:105%;line-height:1.1;color:var(--link)}.facts span{font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding-block:16px;scrollbar-width:thin}.jump button{flex:none;min-height:44px;border-radius:22px;font-size:15px}
+.secs{columns:2;column-gap:48px}
+.sec{break-inside:avoid;padding:20px 0 14px;border-top:3px solid var(--ink)}.sec h3{margin-bottom:10px}
+.sec ul,.sec ol{margin:0 0 12px;padding-left:22px}.sec li{margin-bottom:6px}.sec table{margin-bottom:12px}
+.th{display:flex;gap:8px;overflow-x:auto;padding:4px 3px 10px}
+.th button{flex:none;padding:0;height:78px;border-radius:6px;overflow:hidden;background:var(--soft)}.th img{height:100%;width:auto;display:block}
+.coach{background:var(--blue);color:#fff;margin-top:32px}.coach .w{padding-block:32px}.coach h2{font-size:30px;margin-bottom:14px}
+.coach table th,.coach table td{border-color:rgb(255 255 255/.28)}.coach th{color:#dbe7fb}.coach td:first-child{color:var(--gold);font-size:18px}
+.deck{margin-top:34px}.deck .th button{height:120px}
+@media(max-width:900px){.secs{columns:1}.sband .w{grid-template-columns:minmax(0,1fr)}.sband .art{min-height:170px;margin-inline:calc(-1*max(4vw,16px));order:-1}.sband .tx{padding-block:22px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-sport" aria-label="Lesson"></section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 22px;padding:3px}.tabs button{flex:none}.tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.play{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;border-radius:14px;overflow:hidden;background:var(--soft)}
+.pic{display:grid;place-items:center;min-height:380px;background:var(--blue)}.pic svg{width:100%;max-height:520px;display:block}
+.ask{padding:clamp(20px,3vw,36px)}.ask h3{font-size:25px;margin:6px 0 18px}
+.opts{display:grid;gap:10px}.opts button{text-align:left;padding:12px 16px}
+.opts .y{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#06210f);opacity:1}.opts .n{border-color:var(--red);color:var(--red);opacity:1;text-decoration:line-through}
+.why{margin-top:16px;min-height:96px}.why p{margin-bottom:12px}
+.say{color:#fff;text-align:center;padding:30px}.say strong{display:block;font-size:clamp(54px,9vw,96px);font-weight:800;font-stretch:112%;line-height:1}.say span{font-size:18px}
+.say .pts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.pts i{font:800 22px Archivo,sans-serif;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#10192b}.pts i.a{background:var(--gold)}
+@media(max-width:800px){.play{grid-template-columns:minmax(0,1fr)}.pic{min-height:240px}.pic svg{max-height:340px}}
+</style>
+<section class="view" id="v-practice" aria-label="Practice"><div class="w">
+ <h2>Scoring and umpire practice</h2><p class="mute" style="margin-top:8px">New situations every time. Build a streak before your practical.</p>
+ <div class="tabs" id="pTabs"></div><div class="play"><div class="pic" id="pPic"></div><div class="ask" id="pAsk"></div></div>
+</div></section>
+
+<style>
+.board{background:var(--blue);color:#fff;border-radius:14px;padding:clamp(16px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.side{text-align:center}.side input{width:100%;text-align:center;background:rgb(255 255 255/.14);border-color:rgb(255 255 255/.4);color:#fff;font-weight:700}
+.side strong{display:block;font-size:clamp(76px,17vw,180px);line-height:1.05;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.side .sub{height:50px}}.side .sub{min-height:24px;font-weight:600}
+.side button.big{width:100%;min-height:64px;background:var(--gold);color:#10192b;border:0;font-size:18px}
+.msg{grid-column:1/-1;text-align:center;font-weight:700;font-size:18px;min-height:28px}
+.ends{margin-top:20px}.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;margin-top:18px}.add label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.gc input{width:72px;text-align:center;padding:6px}.gc select{width:72px;padding:6px}.gc td{vertical-align:middle}
+</style>
+<section class="view" id="v-score" aria-label="Match scorer"><div class="w">
+ <h2>Match scorer</h2><p class="mute" style="margin-top:8px">Scores stay on this device until you start a new match.</p>
+ <div class="tabs" id="sTabs"></div><div id="sBox"></div></div></section>
+
+<style>
+.qbox{background:var(--soft);border-radius:14px;padding:clamp(20px,3.4vw,40px);max-width:860px}.qbox h3{font-size:25px;margin:8px 0 18px}
+.track{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}.track i{display:block;height:100%;background:var(--gold)}
+.bigs{font-size:clamp(64px,12vw,120px);font-weight:800;font-stretch:112%;line-height:1}
+</style>
+<section class="view" id="v-quiz" aria-label="Quiz"><div class="w"><h2>Quiz</h2>
+ <div class="row" style="margin:16px 0 20px"><label class="row">Questions from <select id="qSet"></select></label><span class="mute sm" id="qBest"></span></div><div class="qbox" id="qBox"></div></div></section>
+
+<style>
+.fl{display:grid;place-items:center;width:100%;max-width:860px;min-height:270px;border:0;border-radius:14px;background:var(--blue);color:#fff;padding:32px;text-align:center}
+.fl b{font-size:clamp(32px,6vw,56px);font-weight:800;font-stretch:112%;line-height:1.05}.fl.bk{background:var(--gold);color:#10192b}.fl.bk b{font-size:clamp(20px,3vw,28px);font-weight:600;font-stretch:100%;line-height:1.35;max-width:32ch}
+.fl small{display:block;font-size:14px;font-weight:500;margin-top:14px}
+dl{columns:3;column-gap:32px;margin:18px 0 0}dl div{break-inside:avoid;border-top:1px solid var(--line);padding:10px 0}dt{font-weight:700}dd{margin:2px 0 0}
+@media(max-width:900px){dl{columns:2}}@media(max-width:560px){dl{columns:1}}
+</style>
+<section class="view" id="v-cards" aria-label="Flashcards"><div class="w"><h2>Flashcards and terms</h2>
+ <div class="row" style="margin:16px 0"><label class="row">Sport <select id="cSet"></select></label><button id="cShuf">Shuffle</button></div>
+ <button class="fl" id="card" aria-live="polite"></button>
+ <div class="row" style="margin-top:12px"><button id="cPrev">Previous</button><button id="cNext" class="pri">Next</button><span class="mute sm" id="cPos"></span></div>
+ <div class="row" style="margin-top:40px;justify-content:space-between"><h3>All terms</h3><input id="cFind" type="search" placeholder="Search terms" aria-label="Search terms" style="width:min(320px,100%)"></div><dl id="terms"></dl></div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 48px;align-items:start}
+.skr{border-top:1px solid var(--line);padding:12px 0}.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.lv button{font-size:14px;padding:6px 4px;line-height:1.2}
+.lv button[aria-pressed=true]{background:var(--gold);color:#10192b;border-color:var(--gold)}
+.ref label{display:block;font-weight:700;margin-bottom:14px}.ref span{display:block;font-weight:400;font-size:14px;color:var(--mute)}.ref textarea{width:100%;min-height:104px;margin-top:6px;font-weight:400;resize:vertical;display:block}
+@media(max-width:860px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-skills" aria-label="Skills and test prep"><div class="w"><h2>Skills and test preparation</h2>
+ <p style="margin-top:8px">The final test asks you to reflect on strengths, coaching cues, common mistakes and strategies in each sport. Write a little after every practical and you will have your revision notes by Week 14.</p>
+ <div class="tabs" id="kTabs"></div><div class="sk"><div id="kSkills"></div><div class="ref" id="kRef"></div></div>
+ <div class="row" style="margin-top:16px"><button class="pri" id="kCopy">Copy all my notes</button><span id="kMsg" role="status" class="sm"></span></div>
+ <textarea id="kOut" hidden readonly aria-label="Your notes" style="width:100%;min-height:200px;margin-top:12px"></textarea>
+ <p class="mute sm" style="margin-top:12px">This is your own record, saved only in this browser. It is not your official mark. Clearing browser data removes it, so copy your notes somewhere safe.</p></div></section>
+
+<style>.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:24px}.cg h3{border-top:3px solid var(--ink);padding-top:14px;margin-bottom:10px}.cg ol,.cg ul{padding-left:20px;margin:0}.cg li{margin-bottom:6px}
+.wt{display:flex;gap:4px;margin:6px 0 16px}.wt div{padding:14px 12px;font-weight:700;line-height:1.25}.wt b{display:block;font-size:30px;font-weight:800}
+@media(max-width:760px){.wt div{padding:12px 7px;font-size:13px}.wt b{font-size:24px}.cg{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="view" id="v-course" aria-label="Course"><div class="w"><h2>About the course</h2>
+ <div class="cg">
+ <div><h3>Assessment</h3><div class="wt"><div style="flex:40;background:var(--blue);color:#fff"><b>40%</b>Practical, every week</div><div style="flex:30;background:var(--gold);color:#10192b"><b>30%</b>Presentation</div><div style="flex:30;background:#c81e2b;color:#fff"><b>30%</b>Final test</div></div>
+  <table class="sm"><thead><tr><th>Task</th><th>When</th><th>Pass mark</th><th>Outcome</th></tr></thead><tbody><tr><td>Practical</td><td>Every week</td><td>20 / 40</td><td>CLO1</td></tr><tr><td>Presentation</td><td>Week 3</td><td>15 / 30</td><td>CLO3</td></tr><tr><td>Final test</td><td>Week 14</td><td>15 / 30</td><td>CLO2</td></tr></tbody></table><p class="sm mute" style="margin-top:10px">Reassessment means repeating the whole course, so keep up with the weekly practicals.</p></div>
+ <div><h3>What you will be able to do</h3><ol><li>Develop skills to perform and teach a variety of individual sports activities (P4).</li><li>Demonstrate the knowledge and purpose of rules and strategies for playing selected individual sports (C3).</li><li>Exhibit awareness of rules and strategies for playing individual sports in a variety of settings (A3).</li></ol></div>
+ <div><h3>Course details</h3><p>SED522 Individual Sport: Outdoor (Sukan Individu: Luar). Faculty of Education, Universiti Teknologi MARA. 3 credits, 120 learning hours: 42 face to face and 78 non face to face. Lecturer: Dr Azlan Ahmad Kamal.</p><p>Teaching methods: collaborative learning, peer practice, practical classes and web-based learning.</p></div>
+ <div><h3>References</h3><ul><li>Diegan, P. (2015). <i>Coaching and learning sport</i>. New York Page.</li><li>Newell, S. (2019). <i>The complete golf manual</i> (2nd ed.). Penguin.</li><li>Smith, M. (2017). <i>Absolute tennis: The best and next way to play the game</i>. New Chapter Press.</li><li>Martens, K., &amp; Putman, B. W. (2011). <i>Pétanque: The greatest game you never heard of</i>. CreateSpace.</li></ul></div>
+ <div><h3>About the lessons</h3><p>The sport lessons follow the class slides made by SED522 students. The Getting ready lesson, the coaching tables and the quizzes were written for this app. Where a slide differs from the current official rules, a correction shows with the slide.</p></div>
+ <div><h3>Rules checked against</h3><ul><li><a href="https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf">ITF Rules of Tennis 2026</a></li><li><a href="https://apes2023.co.nz/s/FIPJP-Rules-of-the-sport-of-Petanque-2021.pdf">FIPJP petanque rules, January 2021</a></li><li><a href="https://worldbowls.com/wp-content/uploads/2022/09/Law42Guide.pdf">World Bowls marker guide, 2022</a></li></ul></div>
+ </div></div></section>
+</main>
+
+<style>
+dialog{border:0;padding:0;width:min(1200px,96vw);max-width:none;max-height:96vh;background:#0b1220;color:#fff;border-radius:12px;overflow:hidden}dialog::backdrop{background:rgb(5 10 20/.8)}
+.lbi{overflow:auto;height:min(72vh,760px);display:flex;background:#050a14}.lbi img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}.lbi.z img{max-width:none;max-height:none;width:max(1280px,130%);cursor:zoom-out}
+.lbc{padding:10px 14px}.lbc button{background:rgb(255 255 255/.14);border-color:rgb(255 255 255/.3);color:#fff}.lbc .sp{flex:1;font-size:15px}#lbNote{background:var(--gold);color:#10192b;padding:10px 14px;margin:0;max-width:none;font-size:15px}
+</style>
+<dialog id="lb" aria-label="Class slide"><div class="lbi" id="lbI"><img id="lbImg" alt=""></div><p id="lbNote"></p><div class="row lbc"><span class="sp" id="lbT"></span><button id="lbP">Previous</button><button id="lbN">Next</button><button id="lbX">Close</button></div></dialog>
+<script src="slides.js"></script><script src="content.js"></script><script src="app.js"></script>
+</body></html>
